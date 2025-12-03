@@ -14,9 +14,10 @@ struct Instruction {
 struct Instruction parse_instruction(const char* line) {
     // get first character of string
     const char direction = line[0];
-    // get remaining characters as integer
-    // get a pointer to the next character, so we get back a substring starting
-    // at index 1
+    // get remaining characters as integer, to do this, we need to get a pointer
+    // to the next character. This is "equivalent" to getting back a substring
+    // starting at index 1. This substring is a pointer, not a copy of the
+    // original data.
     const char* rest_of_string = &line[1];
     char* endptr;
     const int number = strtol(rest_of_string, &endptr, 10);
@@ -27,7 +28,6 @@ struct Instruction parse_instruction(const char* line) {
 }
 
 int part1(void) {
-    // Your code here
     printf("Program starts!\n");
     printf("Dial starts at: %d\n", DIAL_START);
 
@@ -111,7 +111,7 @@ int part2(void) {
 
             // add one new zero if we pass through it, but ignore if we are on
             // the last step of the instruction, since this will be counted at
-            // the end
+            // the end after the loop is finished
             if (current_dial == 0 && i < instr.number - 1) {
                 number_of_zeros++;
             }
