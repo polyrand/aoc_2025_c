@@ -52,7 +52,38 @@ int main(void)
         // convert to Instruction struct
         struct Instruction instr = parse_instruction(buffer);
         printf("Direction: %c, Number: %d\n", instr.direction, instr.number);
+        // loop instruction number
+        for (int i = 0; i < instr.number; i++)
+        {
+            if (instr.direction == 'R')
+            {
+                current_dial++;
+                if (current_dial > 99)
+                {
+                    current_dial = 0;
+                }
+            }
+            else if (instr.direction == 'L')
+            {
+                current_dial--;
+                if (current_dial < 0)
+                {
+                    current_dial = 99;
+                }
+            }
+            else
+            {
+                printf("Unknown direction: %c\n", instr.direction);
+            }
+        }
+        printf("Current dial position: %d\n", current_dial);
+        if (current_dial == 0)
+        {
+            number_of_zeros++;
+        };
     }
+
+    printf("Total zeros: %d\n", number_of_zeros);
 
     // split string, first character (letter R or L), rest is a number
 
