@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <string.h>
+
+const int DIAL_START = 50;
+
+// define struct to return direction and number
+struct Instruction
+{
+    char direction;
+    int number;
+};
+
+// define function to parse single line into Instruction struct
+struct Instruction parse_instruction(const char *line)
+{
+    // get first character of string
+    const char direction = line[0];
+    // get remaining characters as integer
+    // get a pointer to the next character, so we get back a substring starting
+    // at index 1
+    const char *rest_of_string = &line[1];
+    const int number = strtol(rest_of_string);
+    struct Instruction instr;
+    instr.direction = direction;
+    instr.number = number;
+    return instr;
+}
+
+int main(void)
+{
+    // Your code here
+    printf("Program starts!\n");
+    printf("Dial starts at: %d\n", DIAL_START);
+
+    FILE *file = fopen("input", "r");
+    if (file == NULL)
+    {
+        perror("Failed to open file");
+        return 1; // Non-zero indicates failure
+    }
+
+    char buffer[128];
+    while (fgets(buffer, sizeof(buffer), file))
+    {
+        // Process each line from the file
+        printf("Read line: %s", buffer);
+    }
+
+    int current_dial = DIAL_START;
+    int number_of_zeros = 0;
+
+    // split string, first character (letter R or L), rest is a number
+
+    fclose(file);
+    return 0; // 0 indicates success
+}
