@@ -28,7 +28,7 @@ struct Instruction parse_instruction(const char *line)
     return instr;
 }
 
-int main(void)
+int part1(void)
 {
     // Your code here
     printf("Program starts!\n");
@@ -48,10 +48,10 @@ int main(void)
     while (fgets(buffer, sizeof(buffer), file))
     {
         // Process each line from the file
-        printf("Read line: %s", buffer);
+        // printf("Read line: %s", buffer);
         // convert to Instruction struct
         struct Instruction instr = parse_instruction(buffer);
-        printf("Direction: %c, Number: %d\n", instr.direction, instr.number);
+        // printf("Direction: %c, Number: %d\n", instr.direction, instr.number);
         // loop instruction number
         for (int i = 0; i < instr.number; i++)
         {
@@ -76,7 +76,7 @@ int main(void)
                 printf("Unknown direction: %c\n", instr.direction);
             }
         }
-        printf("Current dial position: %d\n", current_dial);
+        // printf("Current dial position: %d\n", current_dial);
         if (current_dial == 0)
         {
             number_of_zeros++;
@@ -89,4 +89,19 @@ int main(void)
 
     fclose(file);
     return 0; // 0 indicates success
+}
+
+int part2(void)
+{
+    printf("Dial starts at: %d\n", DIAL_START);
+
+    return 0; // 0 indicates success
+}
+
+int main(void)
+{
+    part1();
+    // part2();
+
+    return 0;
 }
