@@ -1,26 +1,24 @@
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 
 const int DIAL_START = 50;
 
 // define struct to return direction and number
-struct Instruction
-{
+struct Instruction {
     char direction;
     int number;
 };
 
 // define function to parse single line into Instruction struct
-struct Instruction parse_instruction(const char *line)
-{
+struct Instruction parse_instruction(const char* line) {
     // get first character of string
     const char direction = line[0];
     // get remaining characters as integer
     // get a pointer to the next character, so we get back a substring starting
     // at index 1
-    const char *rest_of_string = &line[1];
-    char *endptr;
+    const char* rest_of_string = &line[1];
+    char* endptr;
     const int number = strtol(rest_of_string, &endptr, 10);
     struct Instruction instr;
     instr.direction = direction;
@@ -28,57 +26,45 @@ struct Instruction parse_instruction(const char *line)
     return instr;
 }
 
-int part1(void)
-{
+int part1(void) {
     // Your code here
     printf("Program starts!\n");
     printf("Dial starts at: %d\n", DIAL_START);
 
-    FILE *file = fopen("input", "r");
-    if (file == NULL)
-    {
+    FILE* file = fopen("input", "r");
+    if (file == NULL) {
         perror("Failed to open file");
-        return 1; // Non-zero indicates failure
+        return 1;  // Non-zero indicates failure
     }
 
     int current_dial = DIAL_START;
     int number_of_zeros = 0;
 
     char buffer[128];
-    while (fgets(buffer, sizeof(buffer), file))
-    {
+    while (fgets(buffer, sizeof(buffer), file)) {
         // Process each line from the file
         // printf("Read line: %s", buffer);
         // convert to Instruction struct
         struct Instruction instr = parse_instruction(buffer);
         // printf("Direction: %c, Number: %d\n", instr.direction, instr.number);
         // loop instruction number
-        for (int i = 0; i < instr.number; i++)
-        {
-            if (instr.direction == 'R')
-            {
+        for (int i = 0; i < instr.number; i++) {
+            if (instr.direction == 'R') {
                 current_dial++;
-                if (current_dial > 99)
-                {
+                if (current_dial > 99) {
                     current_dial = 0;
                 }
-            }
-            else if (instr.direction == 'L')
-            {
+            } else if (instr.direction == 'L') {
                 current_dial--;
-                if (current_dial < 0)
-                {
+                if (current_dial < 0) {
                     current_dial = 99;
                 }
-            }
-            else
-            {
+            } else {
                 printf("Unknown direction: %c\n", instr.direction);
             }
         }
         // printf("Current dial position: %d\n", current_dial);
-        if (current_dial == 0)
-        {
+        if (current_dial == 0) {
             number_of_zeros++;
         };
     }
@@ -88,18 +74,56 @@ int part1(void)
     // split string, first character (letter R or L), rest is a number
 
     fclose(file);
-    return 0; // 0 indicates success
+    return 0;  // 0 indicates success
 }
 
-int part2(void)
-{
+int part2(void) {
     printf("Dial starts at: %d\n", DIAL_START);
+    FILE* file = fopen("input", "r");
+    if (file == NULL) {
+        perror("Failed to open file");
+        return 1;  // Non-zero indicates failure
+    }
 
-    return 0; // 0 indicates success
+    int current_dial = DIAL_START;
+    int number_of_zeros = 0;
+
+    char buffer[5];
+    while (fgets(buffer, sizeof(buffer), file) != NULL) {
+        // Process each line from the file
+        // printf("Read line: %s", buffer);
+        struct Instruction instr = parse_instruction(buffer);
+
+        for (int i = 0; i < instr.number; i++) {
+            if (instr.direction == 'R') {
+                // move dial right
+                current_dial++;
+                if (current_dial == 0) {
+                    number_of_zeros++;
+                }
+                if (current_dial > 99) {
+                    current_dial = 0;
+                }
+            } else if (instr.direction == 'L') {
+                // move dial left
+                current_dial--;
+                if (current_dial == 0) {
+                    number_of_zeros++;
+                }
+                if (current_dial < 0) {
+                    current_dial = 99;
+                }
+            } else {
+                printf("Unknown direction: %c\n", instr.direction);
+            }
+        }
+    }
+
+    fclose(file);
+    return 0;  // 0 indicates success
 }
 
-int main(void)
-{
+int main(void) {
     part1();
     // part2();
 
