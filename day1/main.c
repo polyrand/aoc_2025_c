@@ -88,7 +88,7 @@ int part2(void) {
     int current_dial = DIAL_START;
     int number_of_zeros = 0;
 
-    char buffer[5];
+    char buffer[128];
     while (fgets(buffer, sizeof(buffer), file) != NULL) {
         // Process each line from the file
         // printf("Read line: %s", buffer);
@@ -96,28 +96,32 @@ int part2(void) {
 
         for (int i = 0; i < instr.number; i++) {
             if (instr.direction == 'R') {
-                // move dial right
                 current_dial++;
-                if (current_dial == 0) {
-                    number_of_zeros++;
-                }
                 if (current_dial > 99) {
                     current_dial = 0;
                 }
             } else if (instr.direction == 'L') {
-                // move dial left
                 current_dial--;
-                if (current_dial == 0) {
-                    number_of_zeros++;
-                }
                 if (current_dial < 0) {
                     current_dial = 99;
                 }
             } else {
                 printf("Unknown direction: %c\n", instr.direction);
             }
+
+            // add one new zero if we pass through it, but ignore if we are on
+            // the last step of the instruction, since this will be counted at
+            // the end
+            if (current_dial == 0 && i < instr.number - 1) {
+                number_of_zeros++;
+            }
         }
+        if (current_dial == 0) {
+            number_of_zeros++;
+        };
     }
+
+    printf("Total zeros: %d\n", number_of_zeros);
 
     fclose(file);
     return 0;  // 0 indicates success
@@ -125,7 +129,7 @@ int part2(void) {
 
 int main(void) {
     part1();
-    // part2();
+    part2();
 
     return 0;
 }
