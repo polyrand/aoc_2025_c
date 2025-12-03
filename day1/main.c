@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
 const int DIAL_START = 50;
 
@@ -19,7 +20,8 @@ struct Instruction parse_instruction(const char *line)
     // get a pointer to the next character, so we get back a substring starting
     // at index 1
     const char *rest_of_string = &line[1];
-    const int number = strtol(rest_of_string);
+    char *endptr;
+    const int number = strtol(rest_of_string, &endptr, 10);
     struct Instruction instr;
     instr.direction = direction;
     instr.number = number;
@@ -39,15 +41,18 @@ int main(void)
         return 1; // Non-zero indicates failure
     }
 
+    int current_dial = DIAL_START;
+    int number_of_zeros = 0;
+
     char buffer[128];
     while (fgets(buffer, sizeof(buffer), file))
     {
         // Process each line from the file
         printf("Read line: %s", buffer);
+        // convert to Instruction struct
+        struct Instruction instr = parse_instruction(buffer);
+        printf("Direction: %c, Number: %d\n", instr.direction, instr.number);
     }
-
-    int current_dial = DIAL_START;
-    int number_of_zeros = 0;
 
     // split string, first character (letter R or L), rest is a number
 
